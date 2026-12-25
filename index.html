@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NESHAN APP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f1f5f9;color:#172554}
+header{background:linear-gradient(135deg,#102a56,#1677d2);color:white;padding:25px 20px 35px;border-radius:0 0 25px 25px}
+.logo{font-size:32px;font-weight:bold;letter-spacing:3px}
+header p{margin-bottom:0;color:#dbeafe}
+.container{padding:18px;max-width:750px;margin:auto}
+.search{width:100%;padding:16px;border:0;border-radius:13px;font-size:15px;box-shadow:0 3px 12px #0001}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;padding:20px 8px;border-radius:16px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer}
+.card:active{transform:scale(.97)}
+.icon{font-size:30px}
+.card h3{font-size:14px}
+.card p{font-size:11px;color:#64748b}
+.page{display:none;background:white;padding:18px;border-radius:16px;min-height:300px}
+.back{background:#1677d2;color:white;border:0;padding:12px 20px;border-radius:10px;margin-bottom:15px}
+.item{background:#f1f5f9;padding:15px;margin:10px 0;border-radius:12px;line-height:2}
+.item a{color:#0875c9;text-decoration:none;font-weight:bold}
+.small{font-size:12px;color:#64748b}
+.btn{display:inline-block;background:#1677d2;color:white!important;padding:9px 13px;border-radius:8px;margin-top:8px}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;bottom:0;box-shadow:0 -3px 12px #0001}
+nav span{font-size:12px;cursor:pointer}
+.empty{color:#64748b;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NESHAN</div>
+<p>راهنمای محلی و گردشگری بدخشان</p>
+</header>
+
+<div class="container">
+
+<div id="home">
+<input class="search" id="search" placeholder="🔍 جست‌وجوی مکان، خدمات..." oninput="searchItems()">
+<h2>خوش آمدید به نشان</h2>
+<p class="small">مکان‌ها و خدمات مورد نیاز خود را پیدا کنید.</p>
+
+<div class="grid" id="grid">
+<div class="card" onclick="openPage('places')"><div class="icon">🗺️</div><h3>مکان‌ها</h3><p>ولسوالی‌ها و مناطق</p></div>
+<div class="card" onclick="openPage('hospitals')"><div class="icon">🏥</div><h3>شفاخانه‌ها</h3><p>مراکز صحی</p></div>
+<div class="card" onclick="openPage('schools')"><div class="icon">🏫</div><h3>مکاتب و دانشگاه‌ها</h3><p>مراکز آموزشی</p></div>
+<div class="card" onclick="openPage('hotels')"><div class="icon">🏨</div><h3>هوتل‌ها</h3><p>محل اقامت</p></div>
+<div class="card" onclick="openPage('telecom')"><div class="icon">📡</div><h3>مخابرات</h3><p>شبکه‌های مخابراتی</p></div>
+<div class="card" onclick="openPage('transport')"><div class="icon">🚕</div><h3>ترانسپورت</h3><p>وسایط نقلیه</p></div>
+<div class="card" onclick="openPage('tourism')"><div class="icon">🏔️</div><h3>جاذبه‌های گردشگری</h3><p>دیدنی‌های بدخشان</p></div>
+<div class="card" onclick="openPage('about')"><div class="icon">ℹ️</div><h3>درباره نشان</h3><p>معرفی برنامه</p></div>
+</div>
+</div>
+
+<div id="details" class="page">
+<button class="back" onclick="goHome()">← برگشت</button>
+<div id="content"></div>
+</div>
+</div>
+
+<nav>
+<span onclick="goHome()">🏠 خانه</span>
+<span onclick="openPage('places')">🗺️ مکان‌ها</span>
+<span onclick="openPage('hospitals')">🏥 صحت</span>
+<span onclick="openPage('about')">ℹ️ درباره ما</span>
+</nav>
+
+<footer>NESHAN APP © 2026<br>راهنمای زیبایی‌های بدخشان</footer>
+
+<script>
+const data={
+places:{title:"ولسوالی‌های بدخشان",items:[
+["کشم","Kashm"],["بهارک","Baharak"],["فیض‌آباد","Faizabad"],["جرم","Jurm"],["راغستان","Raghistan"],["درایم","Darayim"]
+]},
+hospitals:{title:"شفاخانه‌ها و مراکز صحی",items:[
+["مرکز صحی ولسوالی کشم","Kashm District Health Center","آدرس: ولسوالی کشم، بدخشان","شماره تماس: ثبت نشده"]
+]},
+schools:{title:"مکاتب و دانشگاه‌ها",items:[]},
+hotels:{title:"هوتل‌ها",items:[]},
+telecom:{title:"شبکه‌های مخابراتی",items:[
+["روشن","Roshan"],["افغان بیسیم","AWCC"],["اتصالات","Etisalat"],["سلام","Salaam"]
+]},
+transport:{title:"ترانسپورت",items:[
+["تاکسی‌های محلی","Local Taxi"],["موترهای بین‌ولسوالی","Inter-district Transport"]
+]},
+tourism:{title:"جاذبه‌های گردشگری",items:[
+["طبیعت زیبای کشم","Kashm Badakhshan"],["دره‌های بدخشان","Badakhshan Valleys"]
+]}
+};
+
+function openPage(key){
+document.getElementById("home").style.display="none";
+document.getElementById("details").style.display="block";
+let section=data[key];
+let html="<h2>"+section.title+"</h2>";
+
+if(key==="about"){
+html+="<div class='item'>نشان یک راهنمای محلی برای معرفی مکان‌ها، خدمات و جاذبه‌های گردشگری افغانستان، به‌ویژه ولایت بدخشان است.</div>";
+html+="<div class='item'>هدف ما دسترسی آسان مردم به اطلاعات محلی است.</div>";
+}else if(section.items.length===0){
+html+="<div class='empty'>اطلاعات این بخش هنوز ثبت نشده است.</div>";
+}else{
+section.items.forEach(item=>{
+let name=item[0],english=item[1];
+html+="<div class='item'><b>"+name+"</b>";
+if(key==="hospitals"){
+html+="<br>"+item[2]+"<br>"+item[3];
+}
+html+="<br><a class='btn' target='_blank' href='https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(english+" Badakhshan Afghanistan")+"'>📍 جست‌وجو در نقشه</a></div>";
+});
+}
+document.getElementById("content").innerHTML=html;
+}
+
+function goHome(){
+document.getElementById("details").style.display="none";
+document.getElementById("home").style.display="block";
+}
+
+function searchItems(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+});
+}
+</script>
+</body>
+</html>
