@@ -1,0 +1,12 @@
+{
+  "id": "/NESHAN/",
+  "name": "NESHAN",
+  "short_name": "NESHAN",
+  "description": "NESHAN Local Guide",
+  "start_url": "/NESHAN/",
+  "scope": "/NESHAN/",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#172554",
+  "orientation": "portrait"
+}
